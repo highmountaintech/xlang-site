@@ -49,7 +49,11 @@ a.tile.main:hover{border-color:transparent}
 .tile.main h3{font-size:clamp(2rem,4.5vw,3rem);letter-spacing:-.035em;line-height:1.05;margin:.5rem 0 1rem}
 .tile.main p{max-width:38ch;color:inherit;opacity:.92;font-size:1.05rem;margin:0}
 .tile.main .go{font-weight:600;margin-top:1.5rem}
-.tile.main .big{position:absolute;right:-1rem;bottom:-2.5rem;font-size:13rem;line-height:1;opacity:.14;pointer-events:none}
+.tile.main .big{position:absolute;right:1.5rem;bottom:1rem;width:min(58%,340px);display:grid;grid-template-columns:repeat(3,1fr);gap:.25rem .5rem;align-items:center;justify-items:center;line-height:1;pointer-events:none;user-select:none;color:var(--accent-fg)}
+.tile.main .big i{font-style:normal;font-weight:700;opacity:.16;font-size:var(--s,4rem)}
+.tile.main .big i:nth-child(3n+2){opacity:.26}
+.tile.main .big i:nth-child(5){opacity:.34}
+@media(max-width:820px){.tile.main .big{width:55%;opacity:.8}}
 .mark{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--soft);font-size:1.4rem;margin-bottom:1rem}
 .tile h3{font-size:1.1rem;margin:0 0 .35rem;letter-spacing:-.01em}
 .tile p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
@@ -90,7 +94,7 @@ footer a:hover{color:var(--fg)}
     <div class="bento">
       <a class="tile main reveal" href="https://gubbigo.xlang.in/">
         <div><span class="tag">Flagship</span><h3>GubbiGo</h3><p>Short, audio-first lessons that work fully offline. Listen, speak and track your progress, with no connection needed once a language pack is downloaded.</p></div>
-        <span class="go">Visit GubbiGo →</span><span class="big" aria-hidden="true">अ</span>
+        <span class="go">Visit GubbiGo →</span><span class="big" aria-hidden="true"><i lang="hi" style="--s:8.5rem">अ</i><i lang="kn" style="--s:6.5rem">ಕ</i><i lang="ta" style="--s:3.4rem">த</i><i lang="te" style="--s:5rem">తె</i><i lang="bn" style="--s:4.2rem">ব</i><i lang="gu" style="--s:3rem">ગ</i><i lang="mr" style="--s:4.8rem">म</i><i lang="en" style="--s:3.8rem">A</i><i lang="sa" style="--s:5.6rem">ऋ</i></span>
       </a>
       <a class="tile reveal" href="https://play.google.com/store/apps/details?id=com.xlang.alpha"><div class="mark" aria-hidden="true">अ</div><h3>Alphabets</h3><p>Letters written and spoken, with an example word for each.</p><span class="go">Google Play →</span></a>
       <a class="tile reveal" href="https://play.google.com/store/apps/details?id=com.xlangdict"><div class="mark" aria-hidden="true">📖</div><h3>Bahubhashi</h3><p>A multilingual dictionary for words and meanings in one place.</p><span class="go">Google Play →</span></a>
