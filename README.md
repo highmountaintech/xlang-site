@@ -2,7 +2,7 @@
 
 Static site served at https://xlang.in via GitHub Pages.
 
-- `index.html`: product list. Add a card per product.
+- `index.html`: xlang home page (hero, GubbiGo feature, app cards, about). Add a card per app.
 - `app-ads.txt`: AdMob seller declaration. Must stay at the site root and be served as plain text.
 - `CNAME`: custom domain. Do not delete.
 
