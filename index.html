@@ -3,44 +3,131 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>xlang – language learning apps</title>
-<meta name="description" content="xlang builds apps that make learning languages simple. Explore our products.">
+<title>xlang – language learning apps for Indian languages</title>
+<meta name="description" content="xlang builds simple, offline-friendly apps for learning and exploring languages: GubbiGo, Alphabets, Bahubhashi dictionary and the Bhagavad Gita in Hindi and English.">
+<meta property="og:title" content="xlang – language learning apps">
+<meta property="og:description" content="Learn alphabets, words, phrases and timeless texts across Indian languages.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xlang.in/">
+<link rel="canonical" href="https://xlang.in/">
 <style>
-  :root { color-scheme: light dark; --bg:#fafaf7; --fg:#1d2420; --muted:#5d6a62; --card:#fff; --line:#e2e6e0; --accent:#2f7d4f; }
-  @media (prefers-color-scheme: dark) { :root { --bg:#121714; --fg:#eef2ee; --muted:#9aa89f; --card:#1a211d; --line:#2a342e; --accent:#6fcf97; } }
+  :root { color-scheme: light dark; --bg:#fafaf7; --fg:#1d2420; --muted:#5d6a62; --card:#fff; --line:#e2e6e0; --accent:#2f7d4f; --accent-fg:#fff; --soft:#e9f3ec; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#121714; --fg:#eef2ee; --muted:#9aa89f; --card:#1a211d; --line:#2a342e; --accent:#6fcf97; --accent-fg:#0d1a12; --soft:#1d2a22; } }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body { margin:0; font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
-  main { max-width: 880px; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
-  h1 { font-size: 2.2rem; margin:0 0 .25rem; letter-spacing:-.02em; }
-  .tag { color:var(--muted); margin:0 0 2.5rem; font-size:1.1rem; }
-  h2 { font-size:1rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 1rem; }
-  .grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); }
-  .card { display:block; padding:1.25rem; background:var(--card); border:1px solid var(--line); border-radius:14px; color:inherit; text-decoration:none; transition:border-color .15s, transform .15s; }
+  a { color:inherit; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 1.25rem; }
+  header.top { display:flex; justify-content:space-between; align-items:center; padding:1.25rem 0; }
+  .brand { font-weight:800; font-size:1.3rem; letter-spacing:-.02em; text-decoration:none; }
+  .brand b { color:var(--accent); }
+  nav a { margin-left:1.25rem; color:var(--muted); text-decoration:none; font-size:.95rem; }
+  nav a:hover { color:var(--fg); }
+  .hero { padding:3.5rem 0 2.5rem; }
+  .hero h1 { font-size:clamp(2rem,6vw,3.2rem); line-height:1.1; margin:0 0 1rem; letter-spacing:-.03em; max-width:16ch; }
+  .hero h1 em { font-style:normal; color:var(--accent); }
+  .hero p { font-size:1.15rem; color:var(--muted); max-width:56ch; margin:0 0 1.5rem; }
+  .btn { display:inline-block; padding:.7rem 1.2rem; border-radius:999px; background:var(--accent); color:var(--accent-fg); font-weight:600; text-decoration:none; }
+  .btn.ghost { background:transparent; color:var(--fg); border:1px solid var(--line); margin-left:.5rem; }
+  .btn:hover, .btn:focus-visible { filter:brightness(1.08); outline:none; }
+  .langs { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:2rem; }
+  .langs span { padding:.25rem .8rem; border-radius:999px; background:var(--soft); font-size:1rem; }
+  section { padding:2rem 0; }
+  h2 { font-size:.9rem; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 1.25rem; }
+  .feature { border:1px solid var(--line); background:var(--card); border-radius:20px; padding:1.75rem; display:grid; gap:1.25rem; grid-template-columns:auto 1fr; align-items:center; margin-bottom:1rem; }
+  .feature .icon { width:72px; height:72px; font-size:2.2rem; }
+  .feature h3 { font-size:1.5rem; margin:0 0 .25rem; }
+  .feature p { margin:0 0 1rem; color:var(--muted); }
+  .badge { display:inline-block; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--accent); background:var(--soft); padding:.15rem .6rem; border-radius:999px; margin-bottom:.5rem; }
+  .grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+  .card { display:flex; flex-direction:column; padding:1.25rem; background:var(--card); border:1px solid var(--line); border-radius:16px; text-decoration:none; transition:border-color .15s, transform .15s; }
   .card:hover, .card:focus-visible { border-color:var(--accent); transform:translateY(-2px); outline:none; }
-  .card h3 { margin:0 0 .35rem; font-size:1.2rem; }
-  .card p { margin:0 0 .75rem; color:var(--muted); font-size:.95rem; }
+  .icon { display:grid; place-items:center; width:52px; height:52px; border-radius:14px; background:var(--soft); font-size:1.6rem; margin-bottom:.8rem; }
+  .card h3 { margin:0 0 .3rem; font-size:1.15rem; }
+  .card p { margin:0 0 .8rem; color:var(--muted); font-size:.93rem; flex:1; }
   .card span { color:var(--accent); font-weight:600; font-size:.9rem; }
-  footer { max-width:880px; margin:0 auto; padding:1.5rem 1.25rem 3rem; color:var(--muted); font-size:.875rem; border-top:1px solid var(--line); }
-  footer a { color:inherit; }
+  .about p { max-width:62ch; color:var(--muted); font-size:1.05rem; }
+  .points { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); margin-top:1.25rem; }
+  .points div { padding:1rem 1.25rem; border-left:3px solid var(--accent); }
+  .points strong { display:block; }
+  .points small { color:var(--muted); font-size:.92rem; }
+  footer { margin-top:2rem; border-top:1px solid var(--line); padding:1.5rem 0 3rem; color:var(--muted); font-size:.875rem; }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:.5rem 1.5rem; justify-content:space-between; }
+  @media (max-width:560px) { .feature { grid-template-columns:1fr; } nav a:not(:last-child) { display:none; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>xlang</h1>
-  <p class="tag">Apps that make learning languages simple.</p>
-  <h2>Products</h2>
-  <div class="grid">
-    <a class="card" href="https://gubbigo.xlang.in/">
-      <h3>GubbiGo</h3>
-      <p>Learn languages with short, audio-first lessons that work offline.</p>
-      <span>Visit GubbiGo →</span>
-    </a>
-    <!-- Add more products: copy the card above and change the link and text. -->
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">x<b>lang</b></a>
+    <nav><a href="#apps">Apps</a><a href="#about">About</a><a href="mailto:developer@xlang.in">Contact</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>Learn languages the <em>simple</em> way.</h1>
+    <p>xlang makes small, focused apps for learning, exploring and reading Indian languages: from your first alphabet to full conversations and timeless texts.</p>
+    <a class="btn" href="#apps">Explore our apps</a><a class="btn ghost" href="https://gubbigo.xlang.in/">Try GubbiGo</a>
+    <div class="langs" aria-label="Languages we cover">
+      <span lang="hi">हिन्दी</span><span lang="kn">ಕನ್ನಡ</span><span lang="ta">தமிழ்</span><span lang="te">తెలుగు</span><span lang="bn">বাংলা</span><span lang="mr">मराठी</span><span lang="gu">ગુજરાતી</span><span lang="sa">संस्कृतम्</span><span>English</span>
+    </div>
   </div>
-</main>
+
+  <section id="apps">
+    <h2>Our apps</h2>
+
+    <article class="feature">
+      <div class="icon" aria-hidden="true">🐤</div>
+      <div>
+        <span class="badge">Flagship</span>
+        <h3>GubbiGo</h3>
+        <p>Short, audio-first lessons that work fully offline. Pick a language, listen, speak and track your progress, no connection needed once a language pack is downloaded.</p>
+        <a class="btn" href="https://gubbigo.xlang.in/">Visit GubbiGo →</a>
+      </div>
+    </article>
+
+    <div class="grid">
+      <a class="card" href="https://play.google.com/store/apps/details?id=com.xlang.alpha">
+        <div class="icon" aria-hidden="true">अ</div>
+        <h3>Alphabets</h3>
+        <p>A kid-friendly start: letters written and spoken, with an example word for each, across many Indian scripts.</p>
+        <span>Get on Google Play →</span>
+      </a>
+      <a class="card" href="https://play.google.com/store/apps/details?id=com.xlangdict">
+        <div class="icon" aria-hidden="true">📖</div>
+        <h3>Bahubhashi</h3>
+        <p>A multilingual dictionary to look up words and meanings across languages in one place.</p>
+        <span>Get on Google Play →</span>
+      </a>
+      <a class="card" href="https://play.google.com/store/apps/details?id=com.hmt.xlang.gita.hi">
+        <div class="icon" aria-hidden="true">🕉️</div>
+        <h3>Bhagavad Gita (Hindi)</h3>
+        <p>Read the Gita chapter by chapter in Hindi, with a simple table of contents and a clean reading view.</p>
+        <span>Get on Google Play →</span>
+      </a>
+      <a class="card" href="https://play.google.com/store/apps/details?id=com.xlang.bhagavadgitaen">
+        <div class="icon" aria-hidden="true">🪷</div>
+        <h3>Bhagavad Gita (English)</h3>
+        <p>The same chapter-by-chapter experience in English, for readers new to the text.</p>
+        <span>Get on Google Play →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About xlang</h2>
+    <p>xlang is a small studio building language tools that respect your time and your data. Every app is designed to be simple to start, quick to use, and kind to low-end phones and patchy networks.</p>
+    <div class="points">
+      <div><strong>Offline first</strong><small>Download once, learn anywhere.</small></div>
+      <div><strong>Audio led</strong><small>Hear every word as it is spoken.</small></div>
+      <div><strong>Many scripts</strong><small>Built for Indian languages from day one.</small></div>
+    </div>
+  </section>
+</div>
 <footer>
-  © <script>document.write(new Date().getFullYear())</script> xlang ·
-  <a href="https://gubbigo.xlang.in/">GubbiGo</a>
+  <div class="wrap">
+    <span>© <script>document.write(new Date().getFullYear())</script> xlang</span>
+    <span><a href="https://gubbigo.xlang.in/">GubbiGo</a> · <a href="https://gubbigo.xlang.in/privacy/">Privacy</a> · <a href="mailto:developer@xlang.in">developer@xlang.in</a></span>
+  </div>
 </footer>
 </body>
 </html>
